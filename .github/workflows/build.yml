@@ -1,0 +1,14 @@
+name: Build Mickbook.dmg
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mickbook-dmg
+          path: build/Mickbook.dmg
