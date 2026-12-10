@@ -16,7 +16,7 @@ rm -rf "$OUT"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
 for ARCH in arm64 x86_64; do
-  echo "Compiling for $ARCH…"
+  echo "Compiling for ${ARCH}..."
   xcrun swiftc -O -parse-as-library -swift-version 5 \
     -sdk "$SDK" -target "$ARCH-apple-macos14.0" \
     Sources/Mickbook/*.swift -o "$OUT/Mickbook-$ARCH"
@@ -31,7 +31,7 @@ printf 'APPL????' > "$APP/Contents/PkgInfo"
 # Ad-hoc signature (free; no Apple developer account needed).
 codesign --force --deep --sign - "$APP"
 
-echo "Making the disk image…"
+echo "Making the disk image..."
 STAGE="$OUT/dmg"
 mkdir -p "$STAGE"
 cp -R "$APP" "$STAGE/"
