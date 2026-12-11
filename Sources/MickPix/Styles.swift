@@ -302,7 +302,7 @@ enum Cubes {
 
     static func text(for look: Look) -> String {
         let lut = rgb(for: look)
-        var s = "TITLE \"\(look.name.replacingOccurrences(of: "\"", with: ""))\"\n# Made with Mickbook\nLUT_3D_SIZE \(lut.size)\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n"
+        var s = "TITLE \"\(look.name.replacingOccurrences(of: "\"", with: ""))\"\n# Made with MickPix\nLUT_3D_SIZE \(lut.size)\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n"
         s.reserveCapacity(lut.data.count * 10)
         var i = 0
         while i < lut.data.count {

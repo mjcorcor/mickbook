@@ -3,12 +3,12 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key><string>en</string>
-	<key>CFBundleExecutable</key><string>Mickbook</string>
+	<key>CFBundleExecutable</key><string>MickPix</string>
 	<key>CFBundleIconFile</key><string>AppIcon</string>
-	<key>CFBundleIdentifier</key><string>app.mickbook.Mickbook</string>
+	<key>CFBundleIdentifier</key><string>app.mickpix.MickPix</string>
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-	<key>CFBundleName</key><string>Mickbook</string>
-	<key>CFBundleDisplayName</key><string>Mickbook</string>
+	<key>CFBundleName</key><string>MickPix</string>
+	<key>CFBundleDisplayName</key><string>MickPix</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleShortVersionString</key><string>1.0</string>
 	<key>CFBundleVersion</key><string>1</string>
@@ -16,7 +16,7 @@
 	<key>LSApplicationCategoryType</key><string>public.app-category.photography</string>
 	<key>NSHighResolutionCapable</key><true/>
 	<key>NSPrincipalClass</key><string>NSApplication</string>
-	<key>NSHumanReadableCopyright</key><string>Mickbook</string>
+	<key>NSHumanReadableCopyright</key><string>MickPix</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>

@@ -2,7 +2,7 @@ import SwiftUI
 import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    /// Photos dropped on the Dock icon or opened with "Open With → Mickbook".
+    /// Photos dropped on the Dock icon or opened with "Open With → MickPix".
     func application(_ application: NSApplication, open urls: [URL]) {
         Task { @MainActor in AppModel.shared.open(urls) }
     }
@@ -11,21 +11,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct MickbookApp: App {
+struct MickPixApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @MainActor private var model: AppModel { AppModel.shared }
 
     var body: some Scene {
-        Window("Mickbook", id: "main") {
+        Window("MickPix", id: "main") {
             ContentView(model: model)
                 .frame(minWidth: 900, minHeight: 620)
         }
         .defaultSize(width: 1320, height: 860)
-        .commands { MickbookCommands(model: model) }
+        .commands { MickPixCommands(model: model) }
     }
 }
 
-struct MickbookCommands: Commands {
+struct MickPixCommands: Commands {
     let model: AppModel
 
     var body: some Commands {

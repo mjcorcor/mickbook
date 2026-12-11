@@ -223,7 +223,7 @@ enum Exporter {
         props[kCGImagePropertyOrientation] = 1
         if var tiff = props[kCGImagePropertyTIFFDictionary] as? [CFString: Any] {
             tiff[kCGImagePropertyTIFFOrientation] = 1
-            tiff[kCGImagePropertyTIFFSoftware] = "Mickbook"
+            tiff[kCGImagePropertyTIFFSoftware] = "MickPix"
             props[kCGImagePropertyTIFFDictionary] = tiff
         }
         for k in [kCGImagePropertyPixelWidth, kCGImagePropertyPixelHeight, kCGImagePropertyDepth, kCGImagePropertyColorModel, kCGImagePropertyProfileName] {
@@ -257,7 +257,7 @@ enum Exporter {
 
     /// For the Share button: a JPEG in a temporary folder.
     static func temporaryJPEG(_ job: ExportJob) throws -> URL {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Mickbook Share", isDirectory: true)
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("MickPix Share", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let url = dir.appendingPathComponent(fileName(for: job, format: .jpeg))
         try? FileManager.default.removeItem(at: url)

@@ -35,8 +35,8 @@ final class AppModel {
     var message: String? = nil
     var loading = 0
 
-    @ObservationIgnored private let queue = DispatchQueue(label: "mickbook.render", qos: .userInitiated)
-    @ObservationIgnored private let thumbQueue = DispatchQueue(label: "mickbook.thumbs", qos: .utility)
+    @ObservationIgnored private let queue = DispatchQueue(label: "mickpix.render", qos: .userInitiated)
+    @ObservationIgnored private let thumbQueue = DispatchQueue(label: "mickpix.thumbs", qos: .utility)
     @ObservationIgnored private let previewGen = Generation()
     @ObservationIgnored private let thumbGen = Generation()
     @ObservationIgnored private var messageTask: Task<Void, Never>? = nil
@@ -231,7 +231,7 @@ final class AppModel {
 
     private var lutFolder: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return base.appendingPathComponent("Mickbook/LUTs", isDirectory: true)
+        return base.appendingPathComponent("MickPix/LUTs", isDirectory: true)
     }
 
     private func loadImportedLUTs() {
@@ -309,7 +309,7 @@ final class AppModel {
 
     var exportFolder: URL = {
         if let p = UserDefaults.standard.string(forKey: "exportFolder") { return URL(fileURLWithPath: p, isDirectory: true) }
-        return FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask)[0].appendingPathComponent("Mickbook", isDirectory: true)
+        return FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask)[0].appendingPathComponent("MickPix", isDirectory: true)
     }() {
         didSet { UserDefaults.standard.set(exportFolder.path, forKey: "exportFolder") }
     }
